@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ProbScope</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b0f14;
+      --card: #121821;
+      --text: #e5edf5;
+      --muted: #93a3b8;
+      --accent: #38bdf8;
+      --border: #1f2a37;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0369a1;
+        --border: #e2e8f0;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 780px;
+      margin: 36px auto;
+      padding: 0 20px 48px;
+      line-height: 1.65;
+    }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    ul { margin: 8px 0 0 18px; padding: 0; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — ProbScope</h1>
+  <p class="meta">
+    <strong>Application:</strong> ProbScope: Odds &amp; Whale Alerts (<code>com.probscope.app</code> / <code>com.probscope.app.foss</code>)<br />
+    <strong>Effective Date:</strong> December 15, 2026 &middot; <strong>Audience:</strong> 18+ only &middot; <strong>Pricing:</strong> 100% Free (no paid subscriptions, no ads)
+  </p>
+
+  <div class="card">
+    <h2>1. Read-Only &amp; Zero-Custody Architecture</h2>
+    <p>
+      ProbScope is an independent, 100% free, strictly read-only prediction market analytics and alerting application.
+      ProbScope is not affiliated with or endorsed by Polymarket or any other trading venue.
+    </p>
+    <p>
+      ProbScope <strong>never</strong> requests, generates, stores, transmits, or has access to private keys,
+      seed phrases, wallet signatures, payment cards, or user funds, and does not execute real-money orders.
+      All wallet features operate strictly on public blockchain / proxy addresses (<code>0x...</code>) that you choose to observe.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>2. Data We Process (Google Play Data Safety Summary)</h2>
+    <p>We collect only the minimum technical data required to deliver alerts and sync your watchlists:</p>
+    <ul>
+      <li>
+        <strong>Account &amp; Authentication Identifiers:</strong> On first launch, the app creates an
+        anonymous device-generated identifier and stores encrypted session tokens locally on your device
+        (Android Keystore / Tink AEAD). Optionally, you may link an email address or Google Sign-In
+        account (via Android Credential Manager) to preserve settings across reinstalls.
+      </li>
+      <li>
+        <strong>Push Notification Delivery Tokens:</strong> Firebase Cloud Messaging (FCM) registration tokens
+        (Google Play build), UnifiedPush endpoint URLs and WebPush encryption keys (FOSS/optional), or an
+        optional Telegram bot chat link. Used strictly to deliver the alerts you configure.
+      </li>
+      <li>
+        <strong>User-Configured App Data:</strong> Watchlists of markets, public trader/portfolio addresses
+        you add, keyword discovery rules, price/volume spike alert rules, quiet-hours preferences, and optional
+        virtual Paper Trading Sandbox entries (simulated $1,000 balance with zero monetary value).
+      </li>
+      <li>
+        <strong>Network &amp; Security Metadata:</strong> Standard server access logs (IP address, request path,
+        rate-limit / anti-abuse proof-of-work verification) processed to protect the API from abuse.
+      </li>
+      <li>
+        <strong>Crash &amp; Error Diagnostics (Opt-In Only):</strong> Disabled by default. If you explicitly opt in
+        inside Settings, scrubbed crash diagnostics are sent with a Zero-PII filter that strips <code>0x</code>
+        wallet addresses, email addresses, JWT tokens, and query secrets before transmission.
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. What We Do Not Collect or Share</h2>
+    <ul>
+      <li>No advertising IDs (<code>AD_ID</code> is explicitly stripped from the Android manifest).</li>
+      <li>No third-party ad networks, ad trackers, or data brokers.</li>
+      <li>No selling or renting of user data.</li>
+      <li>No in-app purchases, payment credentials, or subscription billing tokens.</li>
+      <li>No precise location, contacts, photos, microphone, or camera access.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Third-Party Infrastructure &amp; Public Data Sources</h2>
+    <p>
+      ProbScope fetches public prediction market data (markets, orderbooks, public leaderboard, public trade feeds,
+      public weather METAR feeds, and public Polygon resolution logs) from public APIs on the server side.
+      Depending on the notification or sign-in options you enable, technical delivery tokens may be processed by:
+    </p>
+    <ul>
+      <li><strong>Firebase Cloud Messaging (Google LLC):</strong> push notification delivery in the Google Play flavor (excluded from the FOSS build).</li>
+      <li><strong>Google Sign-In / Credential Manager:</strong> only if you explicitly choose to link a Google account (excluded from the FOSS build).</li>
+      <li><strong>UnifiedPush distributor / Telegram Bot API:</strong> only if you explicitly enable those channels.</li>
+      <li><strong>Transactional Email Provider:</strong> only if you link an email address or request email-verified web account deletion.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>5. Data Security</h2>
+    <p>
+      All network traffic in release builds uses HTTPS/TLS. Sensitive session credentials on Android are encrypted
+      using Google Tink AEAD backed by Android Keystore. Push notification payloads sent over UnifiedPush are
+      end-to-end encrypted (RFC 8291).
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>6. Data Retention &amp; Permanent Account Deletion</h2>
+    <p>
+      You can permanently delete your account and all associated server-side data (account identifiers, watchlists,
+      alert rules, alert history, notification tokens, and paper sandbox records) at any time:
+    </p>
+    <ul>
+      <li><strong>In-App Deletion:</strong> Open <em>Settings &rarr; Privacy, Diagnostics &amp; Disclaimer &rarr; Delete Account</em>.</li>
+      <li><strong>Web Deletion (if you uninstalled the app):</strong> Use the <em>Web Account Deletion</em> link in Settings or on the configured ProbScope backend (<code>/delete-account</code>), or email us at the address below.</li>
+      <li><strong>Automatic Purge:</strong> Inactive anonymous accounts are automatically purged after 90 days of inactivity.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>7. Age Restriction (18+) &amp; Children's Privacy</h2>
+    <p>
+      ProbScope is intended strictly for adults aged 18 and older. We do not knowingly collect personal information
+      from anyone under 18. If you believe a minor has provided data to ProbScope, please contact us for immediate deletion.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>8. Changes &amp; Contact Us</h2>
+    <p>
+      We may update this Privacy Policy as the application evolves. Any changes will be published on this page with an updated Effective Date.
+    </p>
+    <p>
+      For privacy questions, data inquiries, or manual account deletion requests, contact:<br />
+      Email: <a href="mailto:brechnerragonese9315@hotmail.com">brechnerragonese9315@hotmail.com</a>
+    </p>
+  </div>
+
+  <footer>
+    See also: <a href="./terms.html">Terms of Use &amp; Risk Disclosures</a>
+  </footer>
+</body>
+</html>
